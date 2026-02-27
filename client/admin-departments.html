@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Departments - Admin - CampusVoice</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="admin-panel.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+            </a>
+            <div class="nav-links">
+                <div class="user-profile">
+                    <span id="user-name-display">Admin</span>
+                    <button class="btn btn-primary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
+            <aside class="admin-sidebar">
+                <ul id="admin-nav">
+                    <li onclick="location.href='admin-panel.html'">Overview</li>
+                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
+                    <li onclick="location.href='admin-users.html'">Users</li>
+                    <li class="active" onclick="location.href='admin-departments.html'">Departments</li>
+                    <li onclick="location.href='admin-settings.html'">Settings</li>
+                </ul>
+            </aside>
+
+            <div id="admin-content">
+                <div class="section-header">
+                    <h1>Departments</h1>
+                    <button class="btn btn-primary btn-sm">+ Add Department</button>
+                </div>
+
+                <div class="grid-3" style="margin-top: 20px;">
+                    <div class="stat-card">
+                        <div class="value">CSE</div>
+                        <p>Computer Science</p>
+                        <small>12 Staff Members</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">MATH</div>
+                        <p>Mathematics</p>
+                        <small>8 Staff Members</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">ADMIN</div>
+                        <p>Administration</p>
+                        <small>5 Staff Members</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value">LIB</div>
+                        <p>Library</p>
+                        <small>3 Staff Members</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('cms_currentUser'));
+            if (user) document.getElementById('user-name-display').textContent = user.name;
+        });
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin-departments.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - CampusVoice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span>
+            </a>
+            <div class="nav-links">
+                <a href="feed.html">Public Feed</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="track-complaints.html">My Complaints</a>
+                <button class="btn btn-primary" onclick="window.history.back()">Back</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container">
+            <div class="section-title">
+                <h1>File a New Submission</h1>
+                <p>Provide detailed information to help us address your concern quickly.</p>
+            </div>
+
+            <div class="form-card">
+                <form id="complaint-form">
+                    <div class="form-group">
+                        <label>Title / Subject</label>
+                        <input type="text" class="form-control" id="title" required
+                            placeholder="Brief summary of the issue">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select class="form-control" id="category" required>
+                                <option value="Academic">Academic</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Canteen">Canteen</option>
+                                <option value="Hostel">Hostel</option>
+                                <option value="Administrative">Administrative</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select class="form-control" id="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Detailed Description</label>
+                        <textarea class="form-control" id="description" required
+                            placeholder="Explain the situation in detail..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attachment (Optional)</label>
+                        <input type="file" class="form-control" id="attachment">
+                        <small style="color: var(--text-muted);">Max size 5MB. Images or PDF preferred.</small>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 15px;">
+                        <input type="checkbox" id="isAnonymous" style="width: 20px; height: 20px; cursor: pointer;">
+                        <label for="isAnonymous" style="margin-bottom: 0; cursor: pointer;">Hide my identity in the
+                            public campus feed</label>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+                        <button type="submit" class="btn btn-primary" style="flex: 2;">Submit Complaint</button>
+                        <button type="button" class="btn btn-secondary" style="flex: 1;"
+                            onclick="window.location.href='feed.html'">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/submit-complaint.js"></script>
+</body>
+
+</html>

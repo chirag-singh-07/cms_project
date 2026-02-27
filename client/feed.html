@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Feed - CampusVoice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/feed.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span>
+            </a>
+            <div class="nav-links">
+                <a href="feed.html" class="active">Public Feed</a>
+                <a href="dashboard.html">My Dashboard</a>
+                <a href="submit-complaint.html" class="btn btn-primary">+ File Complaint</a>
+                <button id="logoutBtn" class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container feed-container">
+        <aside class="feed-sidebar">
+            <div class="card sidebar-card">
+                <h3>Campus Stats</h3>
+                <div class="stat-item">
+                    <span>Total Complaints</span>
+                    <strong id="totalComplaints">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Resolved</span>
+                    <strong id="resolvedComplaints">0</strong>
+                </div>
+            </div>
+
+            <div class="card sidebar-card">
+                <h3>Filter by Section</h3>
+                <ul class="category-list">
+                    <li><button class="cat-btn active" data-category="All">All Sections</button></li>
+                    <li><button class="cat-btn" data-category="Infrastructure">Infrastructure</button></li>
+                    <li><button class="cat-btn" data-category="Canteen">Canteen</button></li>
+                    <li><button class="cat-btn" data-category="Library">Library</button></li>
+                    <li><button class="cat-btn" data-category="Academic">Academic</button></li>
+                    <li><button class="cat-btn" data-category="Administrative">Administrative</button></li>
+                </ul>
+            </div>
+
+            <div class="card sidebar-card">
+                <h3>Filter by Priority</h3>
+                <ul class="category-list">
+                    <li><button class="priority-btn active" data-priority="All">All Levels</button></li>
+                    <li><button class="priority-btn" data-priority="Urgent">Urgent</button></li>
+                    <li><button class="priority-btn" data-priority="High">High</button></li>
+                    <li><button class="priority-btn" data-priority="Medium">Medium</button></li>
+                    <li><button class="priority-btn" data-priority="Low">Low</button></li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="feed-main">
+            <div class="feed-header">
+                <h2>Recent Complaints & Suggestions</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-sort="newest">Newest</button>
+                    <button class="filter-btn" data-sort="upvoted">Most Upvoted</button>
+                </div>
+            </div>
+
+            <div id="complaintFeed" class="complaint-list">
+                <!-- Complaints will be rendered here -->
+                <div class="loading-state">Loading campus feed...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaints - Admin - CampusVoice</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="admin-panel.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+            </a>
+            <div class="nav-links">
+                <div class="user-profile">
+                    <span id="user-name-display">Admin</span>
+                    <button class="btn btn-primary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
+            <aside class="admin-sidebar">
+                <ul id="admin-nav">
+                    <li onclick="location.href='admin-panel.html'">Overview</li>
+                    <li class="active" onclick="location.href='admin-complaints.html'">Complaints</li>
+                    <li onclick="location.href='admin-users.html'">Users</li>
+                    <li onclick="location.href='admin-departments.html'">Departments</li>
+                    <li onclick="location.href='admin-settings.html'">Settings</li>
+                </ul>
+            </aside>
+
+            <div id="admin-content">
+                <div class="section-header">
+                    <h1>All Complaints</h1>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="search-complaints" placeholder="Search ID, Title..." class="form-control"
+                            style="width: 250px;">
+                        <select id="filter-status" class="form-control" style="width: 150px;">
+                            <option value="all">All Status</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Review">In Review</option>
+                            <option value="Action Taken">Action Taken</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Title</th>
+                                <th>Priority</th>
+                                <th>Upvotes</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-all-complaints-tbody">
+                            <!-- JS Rendered -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Complaint Detail Modal -->
+    <div id="complaint-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Complaint Details</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <div class="detail-label">ID:</div>
+                    <div class="detail-value" id="detail-id"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">User:</div>
+                    <div class="detail-value" id="detail-user"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Title:</div>
+                    <div class="detail-value" id="detail-title"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Category:</div>
+                    <div class="detail-value" id="detail-category"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Priority:</div>
+                    <div class="detail-value" id="detail-priority"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value" id="detail-description"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Current Status:</div>
+                    <div class="detail-value" id="detail-status"></div>
+                </div>
+
+                <hr style="margin: var(--spacing-xl) 0; border: 0; border-top: 1px solid #eee;">
+
+                <h3>Update Status</h3>
+                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                    <select id="update-status-select" class="form-control">
+                        <option value="Submitted">Submitted</option>
+                        <option value="In Review">In Review</option>
+                        <option value="Action Taken">Action Taken</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="updateStatus()">Update Status</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('cms_currentUser'));
+            if (!user || user.role !== 'admin') { window.location.href = 'auth.html'; return; }
+            document.getElementById('user-name-display').textContent = user.name;
+
+            const complaints = JSON.parse(localStorage.getItem('cms_complaints')) || [];
+            renderComplaints(complaints);
+
+            document.getElementById('filter-status').addEventListener('change', () => filterAndRender());
+            document.getElementById('search-complaints').addEventListener('input', () => filterAndRender());
+
+            function filterAndRender() {
+                const status = document.getElementById('filter-status').value;
+                const search = document.getElementById('search-complaints').value.toLowerCase();
+
+                let filtered = complaints;
+                if (status !== 'all') filtered = filtered.filter(c => c.status === status);
+                if (search) filtered = filtered.filter(c =>
+                    c.title.toLowerCase().includes(search) ||
+                    c.id.includes(search) ||
+                    c.userName.toLowerCase().includes(search)
+                );
+
+                // Default sort by upvotes for admin
+                filtered.sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+
+                renderComplaints(filtered);
+            }
+
+            filterAndRender();
+        });
+
+        function renderComplaints(data) {
+            const tbody = document.getElementById('admin-all-complaints-tbody');
+            tbody.innerHTML = '';
+            data.forEach(c => {
+                const tr = document.createElement('tr');
+                const userDisplay = c.isAnonymous ? `<span style="color: #666;">(Anon) ${c.userName}</span>` : c.userName;
+                tr.innerHTML = `
+                    <td>#${c.id.slice(-4)}</td>
+                    <td>${userDisplay}</td>
+                    <td>${c.title}</td>
+                    <td><span class="priority-${c.priority.toLowerCase()}">${c.priority}</span></td>
+                    <td><strong>${c.upvotes || 0}</strong></td>
+                    <td><span class="badge badge-${c.status.toLowerCase().replace(' ', '-')}">${c.status}</span></td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" onclick="manageComplaint('${c.id}')">View</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        let currentComplaintId = null;
+
+        function manageComplaint(id) {
+            const complaints = JSON.parse(localStorage.getItem('cms_complaints')) || [];
+            const complaint = complaints.find(c => c.id === id);
+            if (!complaint) return;
+
+            currentComplaintId = id;
+            document.getElementById('detail-id').textContent = '#' + id.slice(-4);
+            document.getElementById('detail-user').textContent = complaint.userName + ' (' + complaint.userRole + ')';
+            document.getElementById('detail-title').textContent = complaint.title;
+            document.getElementById('detail-category').textContent = complaint.category;
+            document.getElementById('detail-priority').innerHTML = `<span class="priority-${complaint.priority.toLowerCase()}">${complaint.priority}</span>`;
+            document.getElementById('detail-description').textContent = complaint.description;
+            document.getElementById('detail-status').innerHTML = `<span class="badge badge-${complaint.status.toLowerCase().replace(/ /g, '-')}">${complaint.status}</span>`;
+            document.getElementById('update-status-select').value = complaint.status;
+
+            document.getElementById('complaint-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('complaint-modal').style.display = 'none';
+        }
+
+        function updateStatus() {
+            const newStatus = document.getElementById('update-status-select').value;
+            const complaints = JSON.parse(localStorage.getItem('cms_complaints'));
+            const index = complaints.findIndex(c => c.id === currentComplaintId);
+
+            if (index !== -1) {
+                complaints[index].status = newStatus;
+                // Add to timeline
+                if (!complaints[index].timeline) complaints[index].timeline = [];
+                complaints[index].timeline.push({
+                    status: newStatus,
+                    date: new Date().toISOString().split('T')[0],
+                    note: 'Status updated by Admin.'
+                });
+
+                localStorage.setItem('cms_complaints', JSON.stringify(complaints));
+                alert('Status updated successfully!');
+                location.reload();
+            }
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('complaint-modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin-complaints.js"></script>
+</body>
+
+</html>

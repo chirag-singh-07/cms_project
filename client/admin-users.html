@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - Admin - CampusVoice</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="admin-panel.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+            </a>
+            <div class="nav-links">
+                <div class="user-profile">
+                    <span id="user-name-display">Admin</span>
+                    <button class="btn btn-primary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
+            <aside class="admin-sidebar">
+                <ul id="admin-nav">
+                    <li onclick="location.href='admin-panel.html'">Overview</li>
+                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
+                    <li class="active" onclick="location.href='admin-users.html'">Users</li>
+                    <li onclick="location.href='admin-departments.html'">Departments</li>
+                    <li onclick="location.href='admin-settings.html'">Settings</li>
+                </ul>
+            </aside>
+
+            <div id="admin-content">
+                <div class="section-header">
+                    <h1>User Management</h1>
+                    <button class="btn btn-primary btn-sm">+ Add Staff</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody">
+                            <!-- JS Rendered -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('cms_currentUser'));
+            if (!user || user.role !== 'admin') { window.location.href = 'auth.html'; return; }
+            document.getElementById('user-name-display').textContent = user.name;
+
+            const users = JSON.parse(localStorage.getItem('cms_users')) || [];
+            const tbody = document.getElementById('admin-users-tbody');
+
+            users.forEach(u => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${u.name}</strong></td>
+                    <td>${u.email}</td>
+                    <td><span class="badge" style="background:#eee; color:#333;">${u.role.toUpperCase()}</span></td>
+                    <td>${u.department || 'N/A'}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm">Edit</button>
+                        <button class="btn btn-outline btn-sm" style="border-color:var(--danger); color:var(--danger);">Deactivate</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        });
+
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin-users.js"></script>
+</body>
+
+</html>

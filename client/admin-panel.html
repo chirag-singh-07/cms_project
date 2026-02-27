@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CampusVoice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="admin-panel.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+            </a>
+            <div class="nav-links">
+                <div class="user-profile">
+                    <span id="user-name-display">Admin</span>
+                    <button class="btn btn-primary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <ul id="admin-nav">
+                    <li class="active" onclick="location.href='admin-panel.html'">Overview</li>
+                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
+                    <li onclick="location.href='admin-users.html'">Users</li>
+                    <li onclick="location.href='admin-departments.html'">Departments</li>
+                    <li onclick="location.href='admin-settings.html'">Settings</li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <div id="admin-content">
+                <div class="section-header">
+                    <h1>Administrative Overview</h1>
+                </div>
+
+                <!-- Admin Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Complaints</h3>
+                        <div class="value" id="admin-stat-total">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Needs Action</h3>
+                        <div class="value" id="admin-stat-pending">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Resolved</h3>
+                        <div class="value" id="admin-stat-resolved">0</div>
+                    </div>
+                </div>
+
+                <h2>Recent Submissions</h2>
+                <div class="table-container" style="margin-top: var(--spacing-lg);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Issue</th>
+                                <th>Category</th>
+                                <th>Upvotes</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-complaints-tbody">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Complaint Detail Modal -->
+    <div id="complaint-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Complaint Details</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <div class="detail-label">ID:</div>
+                    <div class="detail-value" id="detail-id"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">User:</div>
+                    <div class="detail-value" id="detail-user"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Title:</div>
+                    <div class="detail-value" id="detail-title"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Category:</div>
+                    <div class="detail-value" id="detail-category"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Priority:</div>
+                    <div class="detail-value" id="detail-priority"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value" id="detail-description"></div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Current Status:</div>
+                    <div class="detail-value" id="detail-status"></div>
+                </div>
+
+                <hr style="margin: var(--spacing-xl) 0; border: 0; border-top: 1px solid #eee;">
+
+                <h3>Update Status</h3>
+                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                    <select id="update-status-select" class="form-control">
+                        <option value="Submitted">Submitted</option>
+                        <option value="In Review">In Review</option>
+                        <option value="Action Taken">Action Taken</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="updateStatus()">Update Status</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin-panel.js"></script>
+</body>
+
+</html>

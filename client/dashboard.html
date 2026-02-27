@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CampusVoice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="dashboard.html" class="logo">
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span>
+            </a>
+            <div class="nav-links">
+                <a href="feed.html">Public Feed</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="track-complaints.html">My Complaints</a>
+                <div class="user-profile">
+                    <span id="user-name-display">User Name</span>
+                    <button class="btn btn-primary btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div>
+                    <h1>Welcome, <span id="display-name">User</span>!</h1>
+                    <p>Track your submissions and recent updates here.</p>
+                </div>
+                <a href="submit-complaint.html" class="btn btn-primary">+ New Complaint / Suggestion</a>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Filed</h3>
+                    <div class="value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>In Review</h3>
+                    <div class="value" id="stat-pending">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Resolved</h3>
+                    <div class="value" id="stat-resolved">0</div>
+                </div>
+            </div>
+
+            <!-- Recent Complaints -->
+            <div class="section-header">
+                <h2>Recent Updates</h2>
+                <a href="track-complaints.html" class="text-accent">View All &rarr;</a>
+            </div>
+
+            <div class="complaint-list" id="recent-complaints-list">
+                <!-- Complaints will be rendered here -->
+                <div class="text-center" style="padding: 40px; color: var(--text-muted);">
+                    No recent complaints found.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

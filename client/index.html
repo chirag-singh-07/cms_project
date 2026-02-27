@@ -14,6 +14,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
 </head>
 
 <body>
@@ -21,26 +22,48 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container navbar-container">
-            <a href="#" class="logo">
-                <span class="text-accent">Campus</span><span class="text-primary">Voice</span>
+            <a href="#" class="logo-brand">
+                <span class="logo-accent">Campus</span><span class="logo-primary">Voice</span>
             </a>
             <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="feed.html">Public Feed</a>
-                <a href="auth.html" class="btn btn-primary">Login / Register</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="feed.html" class="nav-link">Public Feed</a>
+                <a href="auth.html" class="btn btn-primary btn-sm">Login / Register</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <h1>Voice Your Opinion, <br>Shape Your Campus</h1>
-            <p>A secure, transparent, and efficient platform for students and faculty to submit complaints and
-                suggestions.</p>
-            <div class="hero-actions">
-                <a href="auth.html" class="btn btn-secondary">Get Started</a>
-                <a href="#features" class="btn btn-outline">Learn More</a>
+        <div class="hero-background"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Voice Your Opinion, <br><span class="text-highlight">Shape Your Campus</span></h1>
+                <p class="hero-description">A secure, transparent, and efficient platform for students and faculty to submit complaints, suggestions, and feedback. Empower your voice and drive meaningful change.</p>
+                <div class="hero-actions">
+                    <a href="auth.html" class="btn btn-primary btn-lg">Get Started Free</a>
+                    <a href="feed.html" class="btn btn-outline btn-lg">View Public Feed</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Complaints Resolved</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Satisfaction Rate</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-illustration">
+                    <div class="illustration-icon">📱</div>
+                </div>
             </div>
         </div>
     </section>
@@ -48,52 +71,260 @@
     <!-- Features Section -->
     <section id="features" class="features">
         <div class="container">
-            <div class="section-title">
-                <h2>Why Use CampusVoice?</h2>
-                <p>Designed to make campus administration responsive and accountable.</p>
+            <div class="section-header">
+                <h2>Why Choose CampusVoice?</h2>
+                <p>Designed to make campus administration responsive, transparent, and accountable</p>
             </div>
 
-            <div class="grid-3">
+            <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🚀</div>
+                    </div>
                     <h3>Fast Submission</h3>
-                    <p>Submit complaints in seconds with our intuitive category-based system.</p>
+                    <p>Submit complaints in seconds with our intuitive category-based form system. No complicated processes.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">👁️</div>
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">👁️</div>
+                    </div>
                     <h3>Real-time Tracking</h3>
-                    <p>Monitor the status of your complaints from 'Submitted' to 'Resolved'.</p>
+                    <p>Monitor the complete status of your complaints from initial submission through resolution.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🔒</div>
+                    </div>
                     <h3>Secure & Private</h3>
-                    <p>Your data is encrypted. We prioritize user privacy and secure handling.</p>
+                    <p>Your data is encrypted and secure. We prioritize user privacy and confidentiality at all times.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📊</div>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>View comprehensive reports and statistics about complaint trends and resolution timelines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">💬</div>
+                    </div>
+                    <h3>Community Engagement</h3>
+                    <p>Vote on complaints, share your views, and see how other students feel about campus issues.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">⚡</div>
+                    </div>
+                    <h3>Instant Notifications</h3>
+                    <p>Get real-time updates on your complaints and stay informed about status changes immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple steps to make your voice heard</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card step-1">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up with your college email and create your account in just 30 seconds.</p>
+                    <div class="step-icon">📝</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card step-2">
+                    <div class="step-number">2</div>
+                    <h3>Submit Complaint</h3>
+                    <p>Choose a category, fill in details, and submit your complaint or suggestion.</p>
+                    <div class="step-icon">✍️</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card step-3">
+                    <div class="step-number">3</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your complaint status in real-time from submission to resolution.</p>
+                    <div class="step-icon">📍</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card step-4">
+                    <div class="step-number">4</div>
+                    <h3>See Results</h3>
+                    <p>Get feedback and watch as your complaint drives positive change on campus.</p>
+                    <div class="step-icon">✅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefits-text">
+                    <h2>Empowering Campus Communities</h2>
+                    <p>CampusVoice transforms the way campuses handle student concerns. By creating a transparent, efficient feedback system, we ensure every voice matters and drives real change.</p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Transparent complaint handling process</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Accountability from administration</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Community-driven decision making</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Data-driven campus improvements</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Direct communication with authorities</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>24/7 access and support</span>
+                        </div>
+                    </div>
+
+                    <a href="auth.html" class="btn btn-primary btn-lg" style="margin-top: 30px;">Start Making Change Today</a>
+                </div>
+
+                <div class="benefits-visual">
+                    <div class="benefit-card-box">
+                        <div class="benefit-box benefit-box-1">
+                            <div class="box-icon">📈</div>
+                            <div class="box-text">
+                                <div class="box-number">87%</div>
+                                <div class="box-label">Faster Resolution</div>
+                            </div>
+                        </div>
+                        <div class="benefit-box benefit-box-2">
+                            <div class="box-icon">👥</div>
+                            <div class="box-text">
+                                <div class="box-number">2K+</div>
+                                <div class="box-label">Active Members</div>
+                            </div>
+                        </div>
+                        <div class="benefit-box benefit-box-3">
+                            <div class="box-icon">🎯</div>
+                            <div class="box-text">
+                                <div class="box-number">100%</div>
+                                <div class="box-label">Anonymous Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Preview Section -->
+    <section class="categories-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Complaint Categories</h2>
+                <p>Handle any type of concern on campus</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-box">
+                    <div class="category-icon">🏫</div>
+                    <h4>Academic Issues</h4>
+                    <p>Course quality, faculty concerns, curriculum feedback</p>
+                </div>
+                <div class="category-box">
+                    <div class="category-icon">🏢</div>
+                    <h4>Infrastructure</h4>
+                    <p>Facilities, maintenance, campus amenities</p>
+                </div>
+                <div class="category-box">
+                    <div class="category-icon">👨‍⚕️</div>
+                    <h4>Health & Safety</h4>
+                    <p>Medical services, security, emergency procedures</p>
+                </div>
+                <div class="category-box">
+                    <div class="category-icon">🍽️</div>
+                    <h4>Food Services</h4>
+                    <p>Cafeteria quality, meal options, hygiene standards</p>
+                </div>
+                <div class="category-box">
+                    <div class="category-icon">📚</div>
+                    <h4>Library Services</h4>
+                    <p>Resources, timings, study facilities</p>
+                </div>
+                <div class="category-box">
+                    <div class="category-icon">🎓</div>
+                    <h4>Administrative</h4>
+                    <p>Paperwork, processes, fee-related issues</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Make Your Voice Heard?</h2>
+                <p>Join thousands of students and faculty members who are already using CampusVoice to drive positive change</p>
+                <div class="cta-buttons">
+                    <a href="auth.html" class="btn btn-primary btn-lg">Sign Up Now</a>
+                    <a href="feed.html" class="btn btn-outline-light btn-lg">Browse Complaints</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div>
+                <div class="footer-section">
                     <h3>CampusVoice</h3>
-                    <p>Empowering the campus community.</p>
+                    <p>Empowering campus communities through transparent feedback and accountability.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="Instagram">📷</a>
+                    </div>
                 </div>
-                <div>
+                <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="#">Home</a></li>
+                        <li><a href="feed.html">Public Feed</a></li>
+                        <li><a href="auth.html">Login</a></li>
                         <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4>Support</h4>
+                <div class="footer-section">
+                    <h4>Resources</h4>
                     <ul>
-                        <li><a href="#">Help Center</a></li>
+                        <li><a href="help.html">Help Center</a></li>
                         <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Organization</h4>
+                    <ul>
+                        <li><a href="#">College Portal</a></li>
+                        <li><a href="#">Administration</a></li>
+                        <li><a href="#">Student Council</a></li>
+                        <li><a href="#">Feedback</a></li>
                     </ul>
                 </div>
             </div>

@@ -119,7 +119,7 @@ $conn->close();
             align-items: center;
             justify-content: center;
             padding: var(--spacing-xxl) var(--spacing-md);
-            background: linear-gradient(135deg, var(--primary-light) 0%, #f0e6d6 100%);
+            background: linear-gradient(135deg, var(--primary-light) 0%, #d4c4b1 100%);
         }
 
         .setup-card {
@@ -189,7 +189,7 @@ $conn->close();
         }
 
         .submit-btn:hover {
-            background: #5a3d99;
+            background: #6B5341;
         }
 
         .submit-btn:disabled {
@@ -256,7 +256,7 @@ $conn->close();
         }
 
         .button-group .btn-primary:hover {
-            background: #5a3d99;
+            background: #6B5341;
         }
 
         .button-group .btn-secondary {

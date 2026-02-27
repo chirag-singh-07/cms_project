@@ -1,11 +1,11 @@
 :root {
     /* Color Palette */
-    --primary-color: #D2B48C; /* Light Brown / Tan */
-    --primary-dark: #A08060;
-    --primary-light: #E6D2B5;
+    --primary-color: #8B6F47; /* Warm Brown */
+    --primary-dark: #6B5341; /* Dark Brown */
+    --primary-light: #B8A593; /* Light Brown */
     
-    --accent-color: #5D4037; /* Dark Brown for text/strong accents */
-    --accent-secondary: #8D6E63;
+    --accent-color: #A0826D; /* Medium Brown */
+    --accent-secondary: #C9B9A3; /* Light Medium Brown */
     
     --bg-body: #F9F9F9;
     --bg-white: #FFFFFF;

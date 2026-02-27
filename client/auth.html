@@ -14,135 +14,10 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
-    <style>
-        .auth-container {
-            min-height: calc(100-vh - 80px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: var(--spacing-xxl) 0;
-            background: linear-gradient(135deg, var(--primary-light) 0%, #f0e6d6 100%);
-        }
-
-        .auth-card {
-            background: var(--bg-white);
-            padding: var(--spacing-xl);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            width: 100%;
-            max-width: 450px;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .auth-header {
-            text-align: center;
-            margin-bottom: var(--spacing-xl);
-        }
-
-        .auth-tabs {
-            display: flex;
-            margin-bottom: var(--spacing-lg);
-            border-bottom: 2px solid var(--bg-light-gray);
-        }
-
-        .auth-tab {
-            flex: 1;
-            text-align: center;
-            padding: var(--spacing-sm);
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: var(--transition-fast);
-        }
-
-        .auth-tab.active {
-            color: var(--accent-color);
-            border-bottom: 2px solid var(--accent-color);
-            margin-bottom: -2px;
-        }
-
-        .form-group {
-            margin-bottom: var(--spacing-md);
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: var(--spacing-xs);
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: var(--radius-md);
-            font-family: inherit;
-            transition: var(--transition-fast);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(210, 180, 140, 0.2);
-        }
-
-        .auth-btn {
-            width: 100%;
-            margin-top: var(--spacing-md);
-            padding: 14px;
-        }
-
-        .role-selector {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .role-option {
-            border: 1px solid #ddd;
-            border-radius: var(--radius-md);
-            padding: var(--spacing-sm);
-            text-align: center;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: var(--transition-fast);
-        }
-
-        .role-option.active {
-            border-color: var(--accent-color);
-            background-color: var(--primary-light);
-            color: var(--accent-color);
-            font-weight: 600;
-        }
-
-        .error-message {
-            background-color: #fee2e2;
-            color: var(--danger);
-            padding: var(--spacing-sm);
-            border-radius: var(--radius-sm);
-            margin-bottom: var(--spacing-md);
-            font-size: 0.85rem;
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 
 <body>
-
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container navbar-container">
@@ -153,64 +28,148 @@
     </nav>
 
     <!-- Auth Section -->
-    <section class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <h2 id="auth-title">Welcome Back</h2>
-                <p id="auth-subtitle">Login to your account to continue</p>
-            </div>
-
-            <div class="auth-tabs">
-                <div class="auth-tab active" onclick="toggleAuth('login')">Login</div>
-                <div class="auth-tab" onclick="toggleAuth('register')">Register</div>
-            </div>
-
-            <div id="error-msg" class="error-message"></div>
-
-            <!-- Login Form -->
-            <form id="login-form">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" class="form-control" id="login-email" required placeholder="name@college.edu">
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" class="form-control" id="login-password" required placeholder="••••••••">
-                </div>
-                <button type="submit" class="btn btn-primary auth-btn">Secure Login</button>
-            </form>
-
-            <!-- Register Form (Hidden by default) -->
-            <form id="register-form" class="hidden">
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" class="form-control" id="reg-name" required placeholder="Enter your full name">
-                </div>
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" class="form-control" id="reg-email" required placeholder="name@college.edu">
-                </div>
-                <div class="form-group">
-                    <label>Select Role</label>
-                    <div class="role-selector" id="reg-role-selector">
-                        <div class="role-option active" data-role="student">Student</div>
-                        <div class="role-option" data-role="teacher">Teacher</div>
-                        <div class="role-option" data-role="admin">Admin</div>
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            <!-- Visual Section -->
+            <div class="auth-visual">
+                <div class="auth-visual-box">
+                    <div class="auth-visual-icon">🗣️</div>
+                    <h1><span class="text-accent">Campus</span><span class="text-primary">Voice</span></h1>
+                    <p class="auth-visual-subtitle">Your gateway to shaping campus culture through transparent feedback and community engagement</p>
+                    
+                    <div class="auth-visual-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <div class="feature-text">Secure & Encrypted</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-text">Fast Registration</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-text">Mobile Friendly</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">👥</div>
+                            <div class="feature-text">Community Driven</div>
+                        </div>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" class="form-control" id="reg-password" required
-                        placeholder="Create a strong password">
+            </div>
+
+            <!-- Form Section -->
+            <div class="auth-form-container">
+                <div class="auth-form-card">
+                    <!-- Form Tabs -->
+                    <div class="form-tabs">
+                        <button class="form-tab active" onclick="switchTab('login')">Login</button>
+                        <button class="form-tab" onclick="switchTab('register')">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="login-form-wrapper" class="auth-form active">
+                        <div class="form-header">
+                            <h2>Welcome Back</h2>
+                            <p>Login to your account to continue</p>
+                        </div>
+
+                        <div id="login-error" class="error-message"></div>
+                        <div id="login-success" class="success-message"></div>
+
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" class="form-control" placeholder="your.email@college.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Secure Login</button>
+                        </form>
+
+                        <div class="form-footer">
+                            Don't have an account? <span class="toggle-link" onclick="switchTab('register')">Register here</span>
+                        </div>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form-wrapper" class="auth-form">
+                        <div class="form-header">
+                            <h2>Join CampusVoice</h2>
+                            <p>Create an account to start sharing your voice</p>
+                        </div>
+
+                        <div id="register-error" class="error-message"></div>
+                        <div id="register-success" class="success-message"></div>
+
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label for="reg-name">Full Name</label>
+                                <input type="text" id="reg-name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" class="form-control" placeholder="your.email@college.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Your Role</label>
+                                <div class="role-selector" id="reg-role-selector">
+                                    <div class="role-option active" data-role="student">👨‍🎓 Student</div>
+                                    <div class="role-option" data-role="teacher">👨‍🏫 Teacher</div>
+                                    <div class="role-option" data-role="admin">🛡️ Admin</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Password</label>
+                                <input type="password" id="reg-password" class="form-control" placeholder="Create a strong password (min. 6 chars)" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Create Account</button>
+                        </form>
+
+                        <div class="form-footer">
+                            Already have an account? <span class="toggle-link" onclick="switchTab('login')">Login here</span>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
-            </form>
+            </div>
         </div>
-    </section>
+    </div>
 
     <script src="js/api-client.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form-wrapper');
+            const registerForm = document.getElementById('register-form-wrapper');
+            const tabs = document.querySelectorAll('.form-tab');
+
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        // Handle role selection
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleOptions = document.querySelectorAll('.role-option');
+            roleOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    roleOptions.forEach(o => o.classList.remove('active'));
+                    option.classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>

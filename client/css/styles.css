@@ -3,12 +3,13 @@
 
 /* Header / Navbar */
 .navbar {
-    background-color: var(--bg-white);
-    box-shadow: var(--shadow-sm);
+    background: linear-gradient(135deg, var(--bg-white) 0%, #faf8f6 100%);
+    box-shadow: 0 2px 12px rgba(139, 111, 71, 0.08);
     position: sticky;
     top: 0;
     z-index: 100;
-    padding: var(--spacing-sm) 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(139, 111, 71, 0.1);
 }
 
 .navbar-container {
@@ -18,26 +19,58 @@
 }
 
 .navbar .logo {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 800;
-    color: var(--accent-color);
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.navbar .logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar .logo .text-accent {
+    color: #A0826D;
+}
+
+.navbar .logo .text-primary {
+    color: #8B6F47;
 }
 
 .navbar .nav-links {
     display: flex;
-    gap: var(--spacing-lg);
+    gap: 2rem;
+    align-items: center;
 }
 
 .navbar .nav-links a {
     font-weight: 500;
     color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
 }
 
 .navbar .nav-links a:hover {
-    color: var(--accent-color);
+    color: #8B6F47;
+}
+
+.navbar .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8B6F47 0%, #A0826D 100%);
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-links a:hover::after {
+    width: 100%;
 }
 
 .user-profile {

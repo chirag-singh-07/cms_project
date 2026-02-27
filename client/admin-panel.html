@@ -14,6 +14,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
@@ -22,7 +23,7 @@
     <nav class="navbar">
         <div class="container navbar-container">
             <a href="admin-panel.html" class="logo">
-                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> <span style="color: #666; font-size: 0.9rem;">Admin</span>
             </a>
             <div class="nav-links">
                 <div class="user-profile">
@@ -33,123 +34,340 @@
         </div>
     </nav>
 
-    <main class="dashboard-container">
-        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
-            <!-- Sidebar -->
-            <aside class="admin-sidebar">
-                <ul id="admin-nav">
-                    <li class="active" onclick="location.href='admin-panel.html'">Overview</li>
-                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
-                    <li onclick="location.href='admin-users.html'">Users</li>
-                    <li onclick="location.href='admin-departments.html'">Departments</li>
-                    <li onclick="location.href='admin-settings.html'">Settings</li>
-                </ul>
-            </aside>
-
-            <!-- Main Content -->
-            <div id="admin-content">
-                <div class="section-header">
-                    <h1>Administrative Overview</h1>
-                </div>
-
-                <!-- Admin Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>Total Complaints</h3>
-                        <div class="value" id="admin-stat-total">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Needs Action</h3>
-                        <div class="value" id="admin-stat-pending">0</div>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Resolved</h3>
-                        <div class="value" id="admin-stat-resolved">0</div>
-                    </div>
-                </div>
-
-                <h2>Recent Submissions</h2>
-                <div class="table-container" style="margin-top: var(--spacing-lg);">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>User</th>
-                                <th>Issue</th>
-                                <th>Category</th>
-                                <th>Upvotes</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-complaints-tbody">
-                            <!-- Rendered by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <div class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="admin-panel.html" class="admin-nav-item active">
+                    <span>📊</span> Overview
+                </a>
+                <a href="admin-complaints.html" class="admin-nav-item">
+                    <span>📋</span> Complaints
+                </a>
+                <a href="admin-users.html" class="admin-nav-item">
+                    <span>👥</span> Users
+                </a>
+                <a href="admin-departments.html" class="admin-nav-item">
+                    <span>🏢</span> Departments
+                </a>
+                <a href="admin-settings.html" class="admin-nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
         </div>
-    </main>
 
-    <!-- Complaint Detail Modal -->
-    <div id="complaint-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modal-title">Complaint Details</h2>
-                <span class="close-modal" onclick="closeModal()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="detail-row">
-                    <div class="detail-label">ID:</div>
-                    <div class="detail-value" id="detail-id"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">User:</div>
-                    <div class="detail-value" id="detail-user"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Title:</div>
-                    <div class="detail-value" id="detail-title"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Category:</div>
-                    <div class="detail-value" id="detail-category"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Priority:</div>
-                    <div class="detail-value" id="detail-priority"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Description:</div>
-                    <div class="detail-value" id="detail-description"></div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Current Status:</div>
-                    <div class="detail-value" id="detail-status"></div>
-                </div>
-
-                <hr style="margin: var(--spacing-xl) 0; border: 0; border-top: 1px solid #eee;">
-
-                <h3>Update Status</h3>
-                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-md);">
-                    <select id="update-status-select" class="form-control">
-                        <option value="Submitted">Submitted</option>
-                        <option value="In Review">In Review</option>
-                        <option value="Action Taken">Action Taken</option>
-                        <option value="Resolved">Resolved</option>
-                        <option value="Closed">Closed</option>
-                    </select>
-                    <button class="btn btn-primary" onclick="updateStatus()">Update Status</button>
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>Administrative Overview</h1>
+                <div class="admin-header-actions">
+                    <button class="btn btn-secondary">📊 Generate Report</button>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+
+            <!-- Admin Stats Grid -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <h3>Total Complaints</h3>
+                    <div class="value" id="admin-stat-total">0</div>
+                    <div class="change">↑ 12% from last month</div>
+                </div>
+                <div class="admin-stat-card">
+                    <h3>Pending Review</h3>
+                    <div class="value" id="admin-stat-pending">0</div>
+                    <div class="change">Need attention</div>
+                </div>
+                <div class="admin-stat-card">
+                    <h3>In Progress</h3>
+                    <div class="value" id="admin-stat-inprogress">0</div>
+                    <div class="change">Being resolved</div>
+                </div>
+                <div class="admin-stat-card">
+                    <h3>Resolved</h3>
+                    <div class="value" id="admin-stat-resolved">0</div>
+                    <div class="change">Success rate ↑</div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: linear-gradient(135deg, #f5f0eb 0%, #faf8f6 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #8B6F47;">
+                    <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Total Users</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #8B6F47;" id="user-count">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f5f0eb 0%, #faf8f6 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #8B6F47;">
+                    <div style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Total Upvotes</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #8B6F47;" id="upvote-count">0</div>
+                </div>
+            </div>
+
+            <!-- Recent Complaints -->
+            <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Recent Complaints</h2>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>User</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Upvotes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-complaints-tbody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">📋</div>
+                                    <h3>No complaints yet</h3>
+                                    <p>Loading recent complaints...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Activity Timeline Section -->
+            <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; margin-top: 2rem; color: var(--text-primary);">System Activity</h2>
+            <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-size: 1.2rem;">📝</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary);">New complaint submitted</div>
+                        <small style="color: var(--text-muted);">5 minutes ago</small>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-size: 1.2rem;">✓</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary);">Complaint resolved</div>
+                        <small style="color: var(--text-muted);">2 hours ago</small>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f0f0f0;">
+                    <div style="font-size: 1.2rem;">👤</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary);">New user registered</div>
+                        <small style="color: var(--text-muted);">4 hours ago</small>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0;">
+                    <div style="font-size: 1.2rem;">🔄</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--text-primary);">Complaint status updated</div>
+                        <small style="color: var(--text-muted);">1 day ago</small>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <script src="js/api-client.js"></script>
+    <!-- Complaint Detail Modal -->
+    <div id="complaint-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Complaint Details</h2>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f5f0eb; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">ID</div>
+                            <div style="font-weight: 600; color: #333;" id="detail-id">#1001</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Date Submitted</div>
+                            <div style="font-weight: 600; color: #333;" id="detail-date">Jan 15, 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Title</label>
+                    <h3 id="detail-title" style="margin: 0; color: #333;">Complaint Title</h3>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Category</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-category">Academic</div>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Priority</label>
+                        <div id="detail-priority"></div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Submitted By</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-user">Student Name</div>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Upvotes</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-upvotes">5</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Description</label>
+                    <p id="detail-description" style="background: #fafafa; padding: 1rem; border-radius: 8px; color: #666; line-height: 1.6; margin: 0;">Complaint description goes here...</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Current Status</label>
+                    <div id="detail-status"></div>
+                </div>
+
+                <div style="background: #faf8f6; padding: 1.5rem; border-radius: 8px;">
+                    <label style="display: block; font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 1rem;">Update Status</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <select id="update-status-select" style="flex: 1; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-family: inherit;">
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Review">In Review</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="updateStatus()">Update</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allComplaints = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('cms_currentUser'));
+            if (!user || user.role !== 'admin') { 
+                window.location.href = 'auth.html'; 
+                return; 
+            }
+            document.getElementById('user-name-display').textContent = user.name;
+
+            allComplaints = JSON.parse(localStorage.getItem('cms_complaints')) || [];
+            const users = JSON.parse(localStorage.getItem('cms_users')) || [];
+
+            updateStats();
+            renderRecentComplaints();
+            
+            document.getElementById('user-count').textContent = users.length;
+            document.getElementById('upvote-count').textContent = allComplaints.reduce((sum, c) => sum + (c.upvotes || 0), 0);
+        });
+
+        function updateStats() {
+            const total = allComplaints.length;
+            const pending = allComplaints.filter(c => c.status === 'Submitted').length;
+            const inProgress = allComplaints.filter(c => c.status === 'In Progress').length;
+            const resolved = allComplaints.filter(c => c.status === 'Resolved').length;
+
+            document.getElementById('admin-stat-total').textContent = total;
+            document.getElementById('admin-stat-pending').textContent = pending;
+            document.getElementById('admin-stat-inprogress').textContent = inProgress;
+            document.getElementById('admin-stat-resolved').textContent = resolved;
+        }
+
+        function renderRecentComplaints() {
+            const tbody = document.getElementById('admin-complaints-tbody');
+            
+            const recentComplaints = allComplaints
+                .sort((a, b) => new Date(b.dateSubmitted) - new Date(a.dateSubmitted))
+                .slice(0, 5);
+
+            if (recentComplaints.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem;"><div class="empty-state"><div class="empty-state-icon">📋</div><h3>No complaints yet</h3><p>System is all clear!</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            recentComplaints.forEach(c => {
+                const tr = document.createElement('tr');
+                const date = new Date(c.dateSubmitted).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                
+                tr.innerHTML = `
+                    <td><strong>#${c.id.slice(-4)}</strong></td>
+                    <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.title}</td>
+                    <td>${c.userName}</td>
+                    <td>${c.category}</td>
+                    <td><span class="priority-badge ${c.priority.toLowerCase()}">${c.priority}</span></td>
+                    <td><span class="status-badge ${c.status.toLowerCase().replace(/ /g, '-')}">${c.status}</span></td>
+                    <td><strong>${c.upvotes || 0}</strong></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view" onclick="viewComplaint('${c.id}')">View</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        let currentComplaintId = null;
+
+        function viewComplaint(id) {
+            const complaint = allComplaints.find(c => c.id === id);
+            if (!complaint) return;
+
+            currentComplaintId = id;
+            const date = new Date(complaint.dateSubmitted).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            
+            document.getElementById('detail-id').textContent = '#' + id.slice(-4);
+            document.getElementById('detail-date').textContent = date;
+            document.getElementById('detail-title').textContent = complaint.title;
+            document.getElementById('detail-category').textContent = complaint.category;
+            document.getElementById('detail-priority').innerHTML = `<span class="priority-badge ${complaint.priority.toLowerCase()}">${complaint.priority}</span>`;
+            document.getElementById('detail-user').textContent = complaint.userName + ' (' + complaint.userRole + ')';
+            document.getElementById('detail-upvotes').textContent = (complaint.upvotes || 0).toString();
+            document.getElementById('detail-description').textContent = complaint.description;
+            document.getElementById('detail-status').innerHTML = `<span class="status-badge ${complaint.status.toLowerCase().replace(/ /g, '-')}">${complaint.status}</span>`;
+            document.getElementById('update-status-select').value = complaint.status;
+
+            document.getElementById('complaint-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('complaint-modal').classList.remove('open');
+        }
+
+        function updateStatus() {
+            const newStatus = document.getElementById('update-status-select').value;
+            const index = allComplaints.findIndex(c => c.id === currentComplaintId);
+
+            if (index !== -1) {
+                allComplaints[index].status = newStatus;
+                if (!allComplaints[index].timeline) allComplaints[index].timeline = [];
+                allComplaints[index].timeline.push({
+                    status: newStatus,
+                    date: new Date().toISOString().split('T')[0],
+                    note: 'Status updated by Admin.'
+                });
+
+                localStorage.setItem('cms_complaints', JSON.stringify(allComplaints));
+                alert('✓ Status updated successfully!');
+                closeModal();
+                updateStats();
+                renderRecentComplaints();
+            }
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('complaint-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
     <script src="js/main.js"></script>
-    <script src="js/admin-panel.js"></script>
 </body>
 
 </html>

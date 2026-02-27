@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Departments - Admin - CampusVoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
     <nav class="navbar">
         <div class="container navbar-container">
             <a href="admin-panel.html" class="logo">
-                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> <span style="color: #666; font-size: 0.9rem;">Admin</span>
             </a>
             <div class="nav-links">
                 <div class="user-profile">
@@ -24,60 +28,238 @@
         </div>
     </nav>
 
-    <main class="dashboard-container">
-        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
-            <aside class="admin-sidebar">
-                <ul id="admin-nav">
-                    <li onclick="location.href='admin-panel.html'">Overview</li>
-                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
-                    <li onclick="location.href='admin-users.html'">Users</li>
-                    <li class="active" onclick="location.href='admin-departments.html'">Departments</li>
-                    <li onclick="location.href='admin-settings.html'">Settings</li>
-                </ul>
-            </aside>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <div class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="admin-panel.html" class="admin-nav-item">
+                    <span>📊</span> Overview
+                </a>
+                <a href="admin-complaints.html" class="admin-nav-item">
+                    <span>📋</span> Complaints
+                </a>
+                <a href="admin-users.html" class="admin-nav-item">
+                    <span>👥</span> Users
+                </a>
+                <a href="admin-departments.html" class="admin-nav-item active">
+                    <span>🏢</span> Departments
+                </a>
+                <a href="admin-settings.html" class="admin-nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+        </div>
 
-            <div id="admin-content">
-                <div class="section-header">
-                    <h1>Departments</h1>
-                    <button class="btn btn-primary btn-sm">+ Add Department</button>
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>Department Management</h1>
+                <div class="admin-header-actions">
+                    <button class="btn btn-primary">+ Add Department</button>
+                </div>
+            </div>
+
+            <!-- Departments Grid -->
+            <div class="admin-stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 2rem;">
+                <div class="admin-stat-card" style="cursor: pointer; transition: all 0.3s ease;" onclick="viewDepartment(1)">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🖥️</div>
+                    <h3 style="margin: 1rem 0 0.5rem;">Computer Science</h3>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #8B6F47; margin: 0.5rem 0;">12 Staff</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">45 Students</div>
+                    <small style="color: var(--text-muted);">Est. 2020</small>
                 </div>
 
-                <div class="grid-3" style="margin-top: 20px;">
-                    <div class="stat-card">
-                        <div class="value">CSE</div>
-                        <p>Computer Science</p>
-                        <small>12 Staff Members</small>
+                <div class="admin-stat-card" style="cursor: pointer; transition: all 0.3s ease;" onclick="viewDepartment(2)">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📐</div>
+                    <h3 style="margin: 1rem 0 0.5rem;">Mathematics</h3>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #8B6F47; margin: 0.5rem 0;">8 Staff</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">32 Students</div>
+                    <small style="color: var(--text-muted);">Est. 2018</small>
+                </div>
+
+                <div class="admin-stat-card" style="cursor: pointer; transition: all 0.3s ease;" onclick="viewDepartment(3)">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📚</div>
+                    <h3 style="margin: 1rem 0 0.5rem;">Library Services</h3>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #8B6F47; margin: 0.5rem 0;">3 Staff</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">All Students</div>
+                    <small style="color: var(--text-muted);">Est. 2015</small>
+                </div>
+
+                <div class="admin-stat-card" style="cursor: pointer; transition: all 0.3s ease;" onclick="viewDepartment(4)">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏛️</div>
+                    <h3 style="margin: 1rem 0 0.5rem;">Administration</h3>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #8B6F47; margin: 0.5rem 0;">5 Staff</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">Campus Wide</div>
+                    <small style="color: var(--text-muted);">Est. 2010</small>
+                </div>
+            </div>
+
+            <!-- Departments Table -->
+            <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">All Departments</h2>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Department Name</th>
+                            <th>Code</th>
+                            <th>Head</th>
+                            <th>Staff Count</th>
+                            <th>Complaints</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departments-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem;">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">🏢</div>
+                                    <h3>No departments</h3>
+                                    <p>Loading departments...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Detail Modal -->
+    <div id="dept-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Department Details</h2>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f5f0eb; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <div><div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Department Name</div>
+                    <h3 style="margin: 0.5rem 0 0; font-size: 1.3rem;" id="detail-dept-name">Department</h3></div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Code</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-code">CSE</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="value">MATH</div>
-                        <p>Mathematics</p>
-                        <small>8 Staff Members</small>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Head</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-head">N/A</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="value">ADMIN</div>
-                        <p>Administration</p>
-                        <small>5 Staff Members</small>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Staff Members</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-staff">12</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="value">LIB</div>
-                        <p>Library</p>
-                        <small>3 Staff Members</small>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Current Complaints</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-complaints">5</div>
+                    </div>
+                </div>
+
+                <div style="background: #faf8f6; padding: 1.5rem; border-radius: 8px;">
+                    <label style="display: block; font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 1rem;">Department Actions</label>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="action-btn edit" onclick="editDepartment()">Edit</button>
+                        <button class="action-btn view" onclick="viewComplaints()">View Complaints</button>
+                        <button class="action-btn delete" onclick="deleteDepartment()">Delete</button>
                     </div>
                 </div>
             </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Close</button>
+            </div>
         </div>
-    </main>
+    </div>
 
     <script>
+        const departments = [
+            { id: 1, name: 'Computer Science', code: 'CSE', head: 'Dr. John Smith', staff: 12, complaints: 5 },
+            { id: 2, name: 'Mathematics', code: 'MATH', head: 'Dr. Sarah Johnson', staff: 8, complaints: 3 },
+            { id: 3, name: 'Library Services', code: 'LIB', head: 'Ms. Emily Brown', staff: 3, complaints: 2 },
+            { id: 4, name: 'Administration', code: 'ADMIN', head: 'Mr. Robert Wilson', staff: 5, complaints: 4 }
+        ];
+
+        let currentDeptId = null;
+
         document.addEventListener('DOMContentLoaded', () => {
             const user = JSON.parse(localStorage.getItem('cms_currentUser'));
-            if (user) document.getElementById('user-name-display').textContent = user.name;
+            if (!user || user.role !== 'admin') { 
+                window.location.href = 'auth.html'; 
+                return; 
+            }
+            document.getElementById('user-name-display').textContent = user.name;
+            renderDepartments();
         });
-    </main>
 
-    <script src="js/api-client.js"></script>
+        function renderDepartments() {
+            const tbody = document.getElementById('departments-tbody');
+            tbody.innerHTML = '';
+
+            departments.forEach(dept => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${dept.name}</strong></td>
+                    <td>${dept.code}</td>
+                    <td>${dept.head}</td>
+                    <td>${dept.staff}</td>
+                    <td>${dept.complaints}</td>
+                    <td><span class="status-badge resolved">Active</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view" onclick="viewDepartment(${dept.id})">View</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewDepartment(id) {
+            const dept = departments.find(d => d.id === id);
+            if (!dept) return;
+
+            currentDeptId = id;
+            document.getElementById('detail-dept-name').textContent = dept.name;
+            document.getElementById('detail-code').textContent = dept.code;
+            document.getElementById('detail-head').textContent = dept.head;
+            document.getElementById('detail-staff').textContent = dept.staff;
+            document.getElementById('detail-complaints').textContent = dept.complaints;
+
+            document.getElementById('dept-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('dept-modal').classList.remove('open');
+        }
+
+        function editDepartment() {
+            alert('Edit department functionality coming soon!');
+        }
+
+        function viewComplaints() {
+            alert('View department complaints coming soon!');
+        }
+
+        function deleteDepartment() {
+            if (confirm('Are you sure you want to delete this department?')) {
+                alert('✓ Department deleted!');
+                closeModal();
+            }
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('dept-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
     <script src="js/main.js"></script>
-    <script src="js/admin-departments.js"></script>
 </body>
 
 </html>

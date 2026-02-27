@@ -4,9 +4,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Help / FAQs - CampusVoice</title>
+    <title>Help & FAQs - CampusVoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <style>
+        .help-header {
+            background: linear-gradient(135deg, #8B6F47 0%, #6B5341 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .help-header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .help-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .help-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md) 3rem;
+        }
+
+        .search-box {
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #8B6F47;
+            box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+        }
+
+        .search-box button {
+            padding: 12px 24px;
+            background: #8B6F47;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: #6B5341;
+        }
+
+        .faq-section {
+            margin-bottom: 2rem;
+        }
+
+        .faq-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #8B6F47;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(139, 111, 71, 0.15);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f5f0eb;
+            transform: translateX(5px);
+        }
+
+        .faq-question .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question {
+            background: linear-gradient(135deg, rgba(139, 111, 71, 0.1) 0%, rgba(107, 83, 65, 0.05) 100%);
+        }
+
+        .faq-item.open .faq-question .icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #f5f0eb 0%, #faf8f6 100%);
+            padding: 2.5rem;
+            border-radius: 14px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            padding: 10px 20px;
+            background: white;
+            color: #8B6F47;
+            border: 2px solid #8B6F47;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-links a:hover {
+            background: #8B6F47;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .help-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -15,29 +211,239 @@
             <a href="index.html" class="logo">
                 <span class="text-accent">Campus</span><span class="text-primary">Voice</span>
             </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="feed.html">Feed</a>
+                <a href="help.html" class="active">Help</a>
+                <button id="logoutBtn" class="btn btn-primary btn-sm" onclick="logout()" style="display:none;">Logout</button>
+            </div>
         </div>
     </nav>
 
-    <main class="container" style="padding: 60px 0;">
-        <h1>Frequently Asked Questions</h1>
-        <div style="margin-top: 40px; display: grid; gap: 24px;">
-            <div class="feature-card" style="text-align: left;">
-                <h3>How do I file a complaint?</h3>
-                <p>Login to your account, go to Dashboard, and click on "+ New Complaint". Fill in the details and
-                    submit.</p>
+    <div class="help-header">
+        <h1>Help & Support</h1>
+        <p>Find answers to your questions about CampusVoice</p>
+    </div>
+
+    <div class="help-container">
+        <div class="search-box">
+            <input type="text" placeholder="Search FAQs..." id="searchInput">
+            <button onclick="searchFAQ()">Search</button>
+        </div>
+
+        <!-- Getting Started -->
+        <div class="faq-section">
+            <h2 class="faq-section-title">🚀 Getting Started</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I create an account?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Click on the "Register" button in the login page. Fill in your name, email, select your role (Student/Teacher), and create a strong password. Once verified, you can start using CampusVoice immediately!</p>
+                </div>
             </div>
-            <div class="feature-card" style="text-align: left;">
-                <h3>Can I remain anonymous?</h3>
-                <p>Currently, all submissions are linked to your profile to ensure accountability and track progress. We
-                    are working on an anonymous feature for the future.</p>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What information do I need to register?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You'll need: Full name, valid college email address, your role (Student or Teacher), and a secure password (minimum 6 characters). Make sure to use an email you have access to for verification purposes.</p>
+                </div>
             </div>
-            <div class="feature-card" style="text-align: left;">
-                <h3>How long does it take for a resolution?</h3>
-                <p>Resolution time varies depending on the category and priority. You can track the real-time status in
-                    your "My Complaints" tab.</p>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>I forgot my password. How do I reset it?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>On the login page, look for a "Forgot Password" link. Enter your registered email address, and we'll send you instructions to reset your password securely within 5 minutes.</p>
+                </div>
             </div>
         </div>
-    </main>
+
+        <!-- Filing Complaints -->
+        <div class="faq-section">
+            <h2 class="faq-section-title">📝 Filing Complaints</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I submit a complaint?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>1. Go to your Dashboard. 2. Click "+ New Complaint" button. 3. Fill in the title, select a category (Academic, Infrastructure, etc.), set priority level, and write a detailed description. 4. Optionally attach files. 5. Click "Submit Complaint".</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What categories can I choose from?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Available categories include: Academic Issues (course quality, faculty concerns), Infrastructure (facilities, maintenance), Food Services (cafeteria, meal quality), Health & Safety, Library Services, and Administrative matters. Choose the one that best fits your complaint.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I include attachments?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can attach supporting documents like photos or PDFs (maximum 5MB). Attachments help administrators understand your complaint better and resolve issues faster. Supported formats: JPG, PNG, PDF, Word, Excel.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What does anonymous submission mean?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>If you enable anonymous mode, your name won't appear in the public feed. Your complaint details remain anonymous, though staff can still see your information for follow-up if needed. This encourages honest feedback without fear.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking & Status -->
+        <div class="faq-section">
+            <h2 class="faq-section-title">📊 Tracking Complaints</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I track the status of my complaint?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Go to "My Complaints" in your dashboard. You'll see all your submitted complaints with their current status (Submitted, In Review, In Progress, Resolved). Click on any complaint to see detailed updates and history.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What do the status labels mean?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Submitted:</strong> Complaint just received. <strong>In Review:</strong> Admin is examining the complaint. <strong>In Progress:</strong> Action has started. <strong>Resolved:</strong> Issue has been addressed or action completed. You can see timestamps for each status change.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long does it usually take to resolve a complaint?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Resolution time varies: Urgent issues (48 hours), High priority (1 week), Medium priority (2 weeks), Low priority (1 month). These are target timelines. You'll receive updates as progress is made. Complex issues may take longer but you'll be kept informed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Features -->
+        <div class="faq-section">
+            <h2 class="faq-section-title">👥 Community Features</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the Public Feed?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The Public Feed shows all complaints submitted to the campus (excluding anonymous ones). You can view other students' issues, upvote complaints you agree with, and see collective student voice. Comments appear anonymously to protect privacy.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How does the upvoting system work?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Each registered user can upvote complaints in the feed. Upvotes show the community's support for an issue, helping administrators prioritize common concerns. You can upvote multiple complaints and change your vote anytime.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account & Privacy -->
+        <div class="faq-section">
+            <h2 class="faq-section-title">🔒 Account & Privacy</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Is my data secure?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! Your data is encrypted using industry-standard security. Passwords are hashed and never stored in plain text. Access to personal information is restricted to authorized personnel only. Your privacy is our top priority.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I delete my account?</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can request account deletion from your account settings. Your personal data will be deleted, but complaint records will be retained for institutional purposes (anonymized). Deletion takes 7 days to process.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <h3>Still need help?</h3>
+            <p>Can't find the answer you're looking for? We're here to help!</p>
+            <div class="contact-links">
+                <a href="mailto:support@campusvoice.edu">📧 Email Support</a>
+                <a href="#">💬 Live Chat</a>
+                <a href="#">📞 Contact Us</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Expand/collapse FAQ items
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+
+        function searchFAQ() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+            
+            items.forEach(item => {
+                const question = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', searchFAQ);
+
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken');
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (token && logoutBtn) {
+                logoutBtn.style.display = 'block';
+            }
+        });
+    </script>
 </body>
 
 </html>

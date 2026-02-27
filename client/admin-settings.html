@@ -5,15 +5,172 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Settings - Admin - CampusVoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        .settings-group {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .settings-group h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .setting-label {
+            flex: 1;
+        }
+
+        .setting-label label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-label small {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        .setting-control {
+            min-width: 200px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #8B6F47;
+            box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #8B6F47;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 2rem;
+        }
+
+        .settings-actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .settings-actions .save-btn {
+            background: #8B6F47;
+            color: white;
+        }
+
+        .settings-actions .save-btn:hover {
+            background: #6B5341;
+        }
+
+        .settings-actions .reset-btn {
+            background: #f0f0f0;
+            color: var(--text-primary);
+        }
+
+        .settings-actions .reset-btn:hover {
+            background: #e0e0e0;
+        }
+    </style>
 </head>
 
 <body>
     <nav class="navbar">
         <div class="container navbar-container">
             <a href="admin-panel.html" class="logo">
-                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> <span style="color: #666; font-size: 0.9rem;">Admin</span>
             </a>
             <div class="nav-links">
                 <div class="user-profile">
@@ -24,57 +181,295 @@
         </div>
     </nav>
 
-    <main class="dashboard-container">
-        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
-            <aside class="admin-sidebar">
-                <ul id="admin-nav">
-                    <li onclick="location.href='admin-panel.html'">Overview</li>
-                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
-                    <li onclick="location.href='admin-users.html'">Users</li>
-                    <li onclick="location.href='admin-departments.html'">Departments</li>
-                    <li class="active" onclick="location.href='admin-settings.html'">Settings</li>
-                </ul>
-            </aside>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <div class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="admin-panel.html" class="admin-nav-item">
+                    <span>📊</span> Overview
+                </a>
+                <a href="admin-complaints.html" class="admin-nav-item">
+                    <span>📋</span> Complaints
+                </a>
+                <a href="admin-users.html" class="admin-nav-item">
+                    <span>👥</span> Users
+                </a>
+                <a href="admin-departments.html" class="admin-nav-item">
+                    <span>🏢</span> Departments
+                </a>
+                <a href="admin-settings.html" class="admin-nav-item active">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+        </div>
 
-            <div id="admin-content">
-                <div class="section-header">
-                    <h1>System Settings</h1>
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>System Settings</h1>
+            </div>
+
+            <!-- General Settings -->
+            <div class="settings-group">
+                <h3>🏫 General Settings</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>College Name</label>
+                        <small>The official name of your institution</small>
+                    </div>
+                    <div class="setting-control">
+                        <input type="text" class="form-control" value="City Engineering College" id="college-name">
+                    </div>
                 </div>
 
-                <div class="form-card" style="margin: 0; max-width: 100%;">
-                    <form>
-                        <div class="form-group">
-                            <label>College Name</label>
-                            <input type="text" class="form-control" value="City Engineering College"/>
-                        </div>
-                        <div class="form-group">
-                            <label>Admin Notification Email</label>
-                            <input type="email" class="form-control" value="admin@college.edu"/>
-                        </div>
-                        <div style="margin-top: 20px; display: grid; gap: 15px;">
-                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                <input type="checkbox" checked> Enable Email Notifications
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                <input type="checkbox" checked> Allow Anonymous (Coming Soon)
-                            </label>
-                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                                <input type="checkbox"> Maintenance Mode
-                            </label>
-                        </div>
-                        <div style="margin-top: 30px;">
-                            <button type="button" class="btn btn-primary" onclick="alert('Settings saved!')">Save
-                                Changes</button>
-                        </div>
-                    </form>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>College Code</label>
+                        <small>Unique identifier for your college</small>
+                    </div>
+                    <div class="setting-control">
+                        <input type="text" class="form-control" value="CEC001" id="college-code">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>College Website</label>
+                        <small>Official website URL</small>
+                    </div>
+                    <div class="setting-control">
+                        <input type="url" class="form-control" value="https://example.edu" id="college-website">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="settings-group">
+                <h3>🔔 Notification Settings</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Admin Email</label>
+                        <small>Email address for system notifications</small>
+                    </div>
+                    <div class="setting-control">
+                        <input type="email" class="form-control" value="admin@college.edu" id="admin-email">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Email Notifications</label>
+                        <small>Send email alerts for new complaints</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" checked id="email-notify">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="email-status">Enabled</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Notification Frequency</label>
+                        <small>How often to send notification summaries</small>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="notify-frequency">
+                            <option>Real-time</option>
+                            <option selected>Daily Digest</option>
+                            <option>Weekly Digest</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Settings -->
+            <div class="settings-group">
+                <h3>✨ Feature Settings</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Anonymous Complaints</label>
+                        <small>Allow users to submit anonymous complaints</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" checked id="anonymous-enable">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="anon-status">Enabled</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Public Complaint Feed</label>
+                        <small>Show all complaints in public feed</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" checked id="public-feed">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="feed-status">Enabled</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>File Attachments</label>
+                        <small>Allow users to attach files to complaints</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" checked id="attachments">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="attach-status">Enabled</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>User Upvoting</label>
+                        <small>Allow users to upvote complaints</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" checked id="upvoting">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="upvote-status">Enabled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Settings -->
+            <div class="settings-group">
+                <h3>🔧 Maintenance Settings</h3>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Maintenance Mode</label>
+                        <small>Restrict access during maintenance</small>
+                    </div>
+                    <div class="setting-control toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" id="maintenance">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="maint-status">Disabled</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Data Backup Schedule</label>
+                        <small>How often to backup system data</small>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="backup-schedule">
+                            <option>Daily</option>
+                            <option selected>Weekly</option>
+                            <option>Monthly</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+                <div class="settings-actions">
+                    <button class="save-btn" onclick="saveSettings()">💾 Save All Changes</button>
+                    <button class="reset-btn" onclick="resetSettings()">↺ Reset to Defaults</button>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
 
-    <script src="js/api-client.js"></script>
+    <script>
+        // Update toggle status on change
+        document.getElementById('email-notify').addEventListener('change', function() {
+            document.getElementById('email-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+        document.getElementById('anonymous-enable').addEventListener('change', function() {
+            document.getElementById('anon-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+        document.getElementById('public-feed').addEventListener('change', function() {
+            document.getElementById('feed-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+        document.getElementById('attachments').addEventListener('change', function() {
+            document.getElementById('attach-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+        document.getElementById('upvoting').addEventListener('change', function() {
+            document.getElementById('upvote-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+        document.getElementById('maintenance').addEventListener('change', function() {
+            document.getElementById('maint-status').textContent = this.checked ? 'Enabled' : 'Disabled';
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('cms_currentUser'));
+            if (!user || user.role !== 'admin') { 
+                window.location.href = 'auth.html'; 
+                return; 
+            }
+            document.getElementById('user-name-display').textContent = user.name;
+        });
+
+        function saveSettings() {
+            const settings = {
+                collegeName: document.getElementById('college-name').value,
+                collegeCode: document.getElementById('college-code').value,
+                website: document.getElementById('college-website').value,
+                adminEmail: document.getElementById('admin-email').value,
+                emailNotifications: document.getElementById('email-notify').checked,
+                notificationFrequency: document.getElementById('notify-frequency').value,
+                anonymousComplaints: document.getElementById('anonymous-enable').checked,
+                publicFeed: document.getElementById('public-feed').checked,
+                fileAttachments: document.getElementById('attachments').checked,
+                userUpvoting: document.getElementById('upvoting').checked,
+                maintenanceMode: document.getElementById('maintenance').checked,
+                backupSchedule: document.getElementById('backup-schedule').value
+            };
+
+            localStorage.setItem('cms_settings', JSON.stringify(settings));
+            alert('✓ Settings saved successfully!');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to defaults?')) {
+                document.getElementById('college-name').value = 'City Engineering College';
+                document.getElementById('college-code').value = 'CEC001';
+                document.getElementById('college-website').value = 'https://example.edu';
+                document.getElementById('admin-email').value = 'admin@college.edu';
+                document.getElementById('email-notify').checked = true;
+                document.getElementById('notify-frequency').value = 'Daily Digest';
+                document.getElementById('anonymous-enable').checked = true;
+                document.getElementById('public-feed').checked = true;
+                document.getElementById('attachments').checked = true;
+                document.getElementById('upvoting').checked = true;
+                document.getElementById('maintenance').checked = false;
+                document.getElementById('backup-schedule').value = 'Weekly';
+                
+                // Update status texts
+                document.getElementById('email-status').textContent = 'Enabled';
+                document.getElementById('anon-status').textContent = 'Enabled';
+                document.getElementById('feed-status').textContent = 'Enabled';
+                document.getElementById('attach-status').textContent = 'Enabled';
+                document.getElementById('upvote-status').textContent = 'Enabled';
+                document.getElementById('maint-status').textContent = 'Disabled';
+                
+                alert('✓ Settings reset to defaults!');
+            }
+        }
+    </script>
+
     <script src="js/main.js"></script>
-    <script src="js/admin-settings.js"></script>
 </body>
 
 </html>

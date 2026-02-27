@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users - Admin - CampusVoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body>
     <nav class="navbar">
         <div class="container navbar-container">
             <a href="admin-panel.html" class="logo">
-                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> Admin
+                <span class="text-accent">Campus</span><span class="text-primary">Voice</span> <span style="color: #666; font-size: 0.9rem;">Admin</span>
             </a>
             <div class="nav-links">
                 <div class="user-profile">
@@ -24,74 +28,333 @@
         </div>
     </nav>
 
-    <main class="dashboard-container">
-        <div class="container" style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl);">
-            <aside class="admin-sidebar">
-                <ul id="admin-nav">
-                    <li onclick="location.href='admin-panel.html'">Overview</li>
-                    <li onclick="location.href='admin-complaints.html'">Complaints</li>
-                    <li class="active" onclick="location.href='admin-users.html'">Users</li>
-                    <li onclick="location.href='admin-departments.html'">Departments</li>
-                    <li onclick="location.href='admin-settings.html'">Settings</li>
-                </ul>
-            </aside>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <div class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="admin-panel.html" class="admin-nav-item">
+                    <span>📊</span> Overview
+                </a>
+                <a href="admin-complaints.html" class="admin-nav-item">
+                    <span>📋</span> Complaints
+                </a>
+                <a href="admin-users.html" class="admin-nav-item active">
+                    <span>👥</span> Users
+                </a>
+                <a href="admin-departments.html" class="admin-nav-item">
+                    <span>🏢</span> Departments
+                </a>
+                <a href="admin-settings.html" class="admin-nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+        </div>
 
-            <div id="admin-content">
-                <div class="section-header">
-                    <h1>User Management</h1>
-                    <button class="btn btn-primary btn-sm">+ Add Staff</button>
-                </div>
-
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Department</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-users-tbody">
-                            <!-- JS Rendered -->
-                        </tbody>
-                    </table>
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>User Management</h1>
+                <div class="admin-header-actions">
+                    <button class="btn btn-secondary">📥 Export</button>
+                    <button class="btn btn-primary">+ Add User</button>
                 </div>
             </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group" style="flex: 2;">
+                    <input type="text" id="search-users" placeholder="Search by name or email..." style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-family: inherit;">
+                </div>
+                <div class="filter-group">
+                    <label>Role:</label>
+                    <select id="filter-role">
+                        <option value="all">All Roles</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Date Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem;">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">👥</div>
+                                    <h3>No users found</h3>
+                                    <p>Loading users...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination-container">
+                <!-- JS Rendered -->
+            </div>
         </div>
-    </main>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2>User Details</h2>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f5f0eb; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Name</div>
+                            <div style="font-weight: 600; color: #333;" id="detail-name">User Name</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">Email</div>
+                            <div style="font-weight: 600; color: #333;" id="detail-email">user@email.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Role</label>
+                        <div id="detail-role"></div>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Department</label>
+                        <div style="font-weight: 600; color: #333;" id="detail-department">N/A</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; margin-bottom: 0.5rem;">Date Joined</label>
+                    <div style="font-weight: 600; color: #333;" id="detail-joined">Jan 15, 2024</div>
+                </div>
+
+                <div style="background: #faf8f6; padding: 1.5rem; border-radius: 8px;">
+                    <label style="display: block; font-size: 0.9rem; font-weight: 600; color: #333; margin-bottom: 1rem;">Account Actions</label>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="action-btn verify" onclick="verifyUser()" id="verify-btn">✓ Verify</button>
+                        <button class="action-btn edit" onclick="editUser()">Edit Role</button>
+                        <button class="action-btn delete" onclick="deactivateUser()">Deactivate</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
 
     <script>
+        let allUsers = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let currentUserId = null;
+
         document.addEventListener('DOMContentLoaded', () => {
             const user = JSON.parse(localStorage.getItem('cms_currentUser'));
-            if (!user || user.role !== 'admin') { window.location.href = 'auth.html'; return; }
+            if (!user || user.role !== 'admin') { 
+                window.location.href = 'auth.html'; 
+                return; 
+            }
             document.getElementById('user-name-display').textContent = user.name;
 
-            const users = JSON.parse(localStorage.getItem('cms_users')) || [];
-            const tbody = document.getElementById('admin-users-tbody');
+            allUsers = JSON.parse(localStorage.getItem('cms_users')) || [];
+            renderUsers();
 
-            users.forEach(u => {
+            document.getElementById('filter-role').addEventListener('change', () => {
+                currentPage = 1;
+                renderUsers();
+            });
+            document.getElementById('filter-status').addEventListener('change', () => {
+                currentPage = 1;
+                renderUsers();
+            });
+            document.getElementById('search-users').addEventListener('input', () => {
+                currentPage = 1;
+                renderUsers();
+            });
+        });
+
+        function getFilteredUsers() {
+            const role = document.getElementById('filter-role').value;
+            const status = document.getElementById('filter-status').value;
+            const search = document.getElementById('search-users').value.toLowerCase();
+
+            let filtered = allUsers;
+            if (role !== 'all') filtered = filtered.filter(u => u.role === role);
+            if (status !== 'all') {
+                const isActive = status === 'active';
+                filtered = filtered.filter(u => (u.isActive !== false) === isActive);
+            }
+            if (search) filtered = filtered.filter(u =>
+                u.name.toLowerCase().includes(search) ||
+                u.email.toLowerCase().includes(search)
+            );
+
+            filtered.sort((a, b) => new Date(b.dateJoined || 0) - new Date(a.dateJoined || 0));
+            return filtered;
+        }
+
+        function renderUsers() {
+            const filtered = getFilteredUsers();
+            const tbody = document.getElementById('admin-users-tbody');
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;"><div class="empty-state"><div class="empty-state-icon">👥</div><h3>No users found</h3><p>Try adjusting your filters</p></div></td></tr>';
+                document.getElementById('pagination-container').innerHTML = '';
+                return;
+            }
+
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const page = filtered.slice(start, end);
+
+            tbody.innerHTML = '';
+            page.forEach(u => {
                 const tr = document.createElement('tr');
+                const date = u.dateJoined ? new Date(u.dateJoined).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A';
+                const isActive = u.isActive !== false;
+                
                 tr.innerHTML = `
                     <td><strong>${u.name}</strong></td>
                     <td>${u.email}</td>
-                    <td><span class="badge" style="background:#eee; color:#333;">${u.role.toUpperCase()}</span></td>
+                    <td><span class="role-badge ${u.role.toLowerCase()}">${u.role}</span></td>
                     <td>${u.department || 'N/A'}</td>
+                    <td>${date}</td>
+                    <td><span class="status-badge ${isActive ? 'resolved' : 'pending'}">${isActive ? 'Active' : 'Inactive'}</span></td>
                     <td>
-                        <button class="btn btn-secondary btn-sm">Edit</button>
-                        <button class="btn btn-outline btn-sm" style="border-color:var(--danger); color:var(--danger);">Deactivate</button>
+                        <div class="action-buttons">
+                            <button class="action-btn view" onclick="viewUser('${u.id}')">View</button>
+                        </div>
                     </td>
                 `;
                 tbody.appendChild(tr);
             });
-        });
 
-    </main>
+            renderPagination(totalPages);
+        }
 
-    <script src="js/api-client.js"></script>
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination-container');
+            container.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = '← Previous';
+                prevBtn.onclick = () => { currentPage--; renderUsers(); };
+                container.appendChild(prevBtn);
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i;
+                if (i === currentPage) btn.classList.add('active');
+                btn.onclick = () => { currentPage = i; renderUsers(); };
+                container.appendChild(btn);
+            }
+
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Next →';
+                nextBtn.onclick = () => { currentPage++; renderUsers(); };
+                container.appendChild(nextBtn);
+            }
+        }
+
+        function viewUser(id) {
+            const user = allUsers.find(u => u.id === id);
+            if (!user) return;
+
+            currentUserId = id;
+            const date = user.dateJoined ? new Date(user.dateJoined).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A';
+            
+            document.getElementById('detail-name').textContent = user.name;
+            document.getElementById('detail-email').textContent = user.email;
+            document.getElementById('detail-role').innerHTML = `<span class="role-badge ${user.role.toLowerCase()}">${user.role}</span>`;
+            document.getElementById('detail-department').textContent = user.department || 'N/A';
+            document.getElementById('detail-joined').textContent = date;
+
+            const verifyBtn = document.getElementById('verify-btn');
+            if (user.verified) {
+                verifyBtn.style.display = 'none';
+            } else {
+                verifyBtn.style.display = 'block';
+            }
+
+            document.getElementById('user-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('user-modal').classList.remove('open');
+        }
+
+        function verifyUser() {
+            const index = allUsers.findIndex(u => u.id === currentUserId);
+            if (index !== -1) {
+                allUsers[index].verified = true;
+                localStorage.setItem('cms_users', JSON.stringify(allUsers));
+                alert('✓ User verified successfully!');
+                closeModal();
+                renderUsers();
+            }
+        }
+
+        function editUser() {
+            alert('Edit functionality coming soon!');
+        }
+
+        function deactivateUser() {
+            if (confirm('Are you sure you want to deactivate this user?')) {
+                const index = allUsers.findIndex(u => u.id === currentUserId);
+                if (index !== -1) {
+                    allUsers[index].isActive = false;
+                    localStorage.setItem('cms_users', JSON.stringify(allUsers));
+                    alert('✓ User deactivated successfully!');
+                    closeModal();
+                    renderUsers();
+                }
+            }
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('user-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
     <script src="js/main.js"></script>
-    <script src="js/admin-users.js"></script>
 </body>
 
 </html>
